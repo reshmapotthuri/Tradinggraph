@@ -1,0 +1,37 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h2>Trading Price Prediction</h2>
+    <canvas id="tradingChart" width="800" height="400"></canvas>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('tradingChart').getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: @Html.Raw(Json.Serialize(Model.Dates)),
+            datasets: [
+                {
+                    label: 'Actual Close',
+                    data: @Html.Raw(Json.Serialize(Model.ActualPrices)),
+                    borderColor: 'green',
+                    fill: false
+                },
+                {
+                    label: 'Predicted Close',
+                    data: @Html.Raw(Json.Serialize(Model.PredictedPrices)),
+                    borderColor: 'orange',
+                    borderDash: [5, 5],
+                    fill: false
+                }
+            ]
+        }
+    });
+</script>
+
